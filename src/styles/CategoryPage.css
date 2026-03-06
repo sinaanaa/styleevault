@@ -1,0 +1,281 @@
+/* =========================
+   COLOR VARIABLES
+========================= */
+:root {
+  --caramel: #C49A6C;
+  --caramel-dark: #A97847;
+  --sandal: #E8D3B9;
+  --cream: #F7EFE5;
+  --text-dark: #4A3728;
+  --soft-border: #DDC3A5;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.category-container {
+  background: var(--sandal);
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.category-header {
+  margin-bottom: 25px;
+}
+
+.category-header h2 {
+  color: var(--text-dark);
+  font-size: 32px;
+  margin: 10px 0 5px;
+}
+
+.category-header p {
+  color: #7C6B5D;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--caramel);
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  color: var(--caramel-dark);
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.controls input,
+.controls select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--soft-border);
+  background: var(--cream);
+  outline: none;
+  transition: 0.3s;
+}
+
+.controls input:focus,
+.controls select:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(196,154,108,0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.shuffle-btn {
+  background: var(--caramel);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.shuffle-btn:hover {
+  background: var(--caramel-dark);
+  transform: translateY(-2px);
+}
+
+.ai-btn {
+  background: var(--text-dark);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ai-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   GRID
+========================= */
+
+.wardrobe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.dress-wrapper {
+  position: relative;
+  background: var(--cream);
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid var(--soft-border);
+  transition: 0.3s;
+}
+
+.dress-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Delete Button */
+
+.delete-dress-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--caramel);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 6px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-dress-btn:hover {
+  background: var(--caramel-dark);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.2s ease-in-out;
+  z-index: 999;
+}
+
+.fashion-modal {
+  background: var(--cream);
+  padding: 40px;
+  border-radius: 25px;
+  width: 520px;
+  max-width: 95%;
+  border: 1px solid var(--soft-border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  color: var(--text-dark);
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--caramel);
+}
+
+/* Outfit Display */
+
+.outfit-display {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.outfit-display.center {
+  justify-content: center;
+}
+
+.outfit-block {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 30%;
+  border: 1px solid var(--soft-border);
+}
+
+.outfit-block span {
+  font-size: 12px;
+  color: #7C6B5D;
+}
+
+.outfit-block h4 {
+  margin-top: 8px;
+  color: var(--caramel);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.outfit-display {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.outfit-display.center {
+  justify-content: center;
+}
+
+.outfit-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.outfit-image {
+  width: 130px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}

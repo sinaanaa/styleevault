@@ -1,0 +1,76 @@
+/* Main Footer */
+.footer-modern {
+  background: #111;
+  color: #f5f5f5;
+  padding: 40px 30px 15px; /* reduced */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Grid Layout */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px; /* smaller gap */
+  margin-bottom: 25px;
+}
+
+/* Section Titles */
+.footer-section h4 {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #c79a5d;
+}
+
+/* Links */
+.footer-section a {
+  display: block;
+  text-decoration: none;
+  color: #ccc;
+  margin-bottom: 6px;
+  font-size: 0.85rem; /* smaller */
+  transition: 0.3s;
+}
+
+.footer-section a:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Brand */
+.footer-section.brand h2 {
+  font-size: 1.3rem; /* smaller */
+  margin-bottom: 10px;
+}
+
+.footer-section.brand p {
+  color: #aaa;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Social */
+.social-row {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  font-size: 1.2rem; /* smaller icons */
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icon:hover {
+  transform: scale(1.15);
+  color: #c79a5d;
+}
+
+/* Bottom */
+.footer-bottom-modern {
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid #222;
+  font-size: 0.75rem; /* smaller */
+  color: #777;
+}

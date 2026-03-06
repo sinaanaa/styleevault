@@ -1,0 +1,166 @@
+
+
+/* Page Layout */
+.wardrobe-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(to bottom, #f8f5f2, #ffffff);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Title */
+.wardrobe-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 2rem;
+  color: #333;
+}
+
+/* FORM CARD */
+.wardrobe-container form {
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Inputs */
+.wardrobe-container input {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.wardrobe-container input:focus {
+  outline: none;
+  border-color: #c79a5d;
+  box-shadow: 0 0 0 3px rgba(199,154,93,0.15);
+}
+
+/* Button */
+.wardrobe-container button {
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: #c79a5d;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.wardrobe-container button:hover {
+  background: #a87c44;
+}
+
+/* CATEGORY GRID - tighter */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  padding: 0 10px;
+}
+
+/* SMALL CARD */
+.category-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+/* Smaller hover */
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* Smaller image */
+.category-card img {
+  width: 100%;
+  height: 100px;   /* smaller */
+  object-fit: cover;
+}
+
+/* Compact text */
+.category-card h3 {
+  margin: 8px 0 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.category-card p {
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  color: #777;
+}
+/* =========================
+   CATEGORY FOLDER GRID
+========================= */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* =========================
+   FOLDER CARD
+========================= */
+
+.category-card {
+  position: relative;
+  background: var(--cream);
+  padding: 40px 20px 25px;
+  border-radius: 18px;
+  border: 1px solid var(--soft-border);
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+/* Folder top tab */
+.category-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 25px;
+  width: 80px;
+  height: 25px;
+  background: var(--caramel);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Folder icon */
+.category-card h3 {
+  color: var(--caramel);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+/* Item count */
+.category-card p {
+  color: #7C6B5D;
+  font-size: 14px;
+}
+
+/* Hover Effect */
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  border-color: var(--caramel);
+}

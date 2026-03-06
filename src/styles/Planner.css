@@ -1,0 +1,403 @@
+/* =========================
+   COLOR VARIABLES
+========================= */
+
+:root {
+  --caramel: #C49A6C;
+  --caramel-dark: #A97847;
+  --sandal: #E8D3B9;
+  --cream: #F7EFE5;
+  --text-dark: #4A3728;
+  --soft-border: #DDC3A5;
+}
+
+/* =========================
+   FULL SCREEN BACKGROUND
+========================= */
+
+.planner-dashboard {
+  min-height: 100vh;
+  padding: 40px 0;
+  background: linear-gradient(
+    to bottom,
+    var(--sandal),
+    #e4c8a5
+  );
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================
+   CENTERED CONTENT
+========================= */
+
+.planner-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.planner-header h2 {
+  font-size: 26px;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.planner-header p {
+  color: #7C6B5D;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* =========================
+   CONTROL CARD
+========================= */
+
+.planner-card-box {
+  background: var(--cream);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--soft-border);
+  margin-bottom: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.planner-top {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.planner-top input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--soft-border);
+  background: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.planner-top input:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(196,154,108,0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.save-btn {
+  background: var(--caramel);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.save-btn:hover {
+  background: var(--caramel-dark);
+  transform: translateY(-2px);
+}
+
+.weather-btn {
+  background: var(--text-dark);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.weather-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   DROP ZONE
+========================= */
+
+.drop-zone {
+  padding: 12px;
+  border: 2px dashed var(--soft-border);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 15px;
+  background: #fff;
+}
+
+/* =========================
+   SELECTED PREVIEW
+========================= */
+
+.selected-preview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.selected-item {
+  position: relative;
+}
+
+.selected-item img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.selected-item button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--caramel-dark);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* =========================
+   SECTION BOX
+========================= */
+
+.section-box {
+  margin-bottom: 30px;
+}
+
+.section-box h3 {
+  margin-bottom: 12px;
+  color: var(--text-dark);
+  font-size: 18px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 15px;
+}
+
+/* =========================
+   ITEM CARD
+========================= */
+
+.planner-item {
+  background: var(--cream);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid var(--soft-border);
+  transition: 0.3s;
+}
+
+.planner-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.planner-item img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.planner-item p {
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.planner-item.selected {
+  border: 2px solid var(--caramel);
+  box-shadow: 0 0 0 3px rgba(196,154,108,0.2);
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline-box {
+  background: var(--cream);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  border: 1px solid var(--soft-border);
+}
+
+.timeline-date {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--caramel);
+  font-size: 14px;
+}
+
+.timeline-outfit {
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.timeline-outfit img {
+  width: 55px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: var(--cream);
+  padding: 25px;
+  border-radius: 20px;
+  width: 440px;
+  max-width: 95%;
+  border: 1px solid var(--soft-border);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: slideUp 0.3s ease;
+}
+
+.modal-content h3 {
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.modal-content p {
+  font-size: 14px;
+  color: var(--caramel);
+  margin-bottom: 15px;
+}
+
+.modal-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.modal-grid img {
+  width: 95px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* =========================
+   MODAL BUTTONS
+========================= */
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.modal-actions button:nth-child(1) {
+  background: var(--caramel);
+  color: white;
+}
+
+.modal-actions button:nth-child(2) {
+  background: var(--caramel-dark);
+  color: white;
+}
+
+.modal-actions button:nth-child(3) {
+  background: var(--text-dark);
+  color: white;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.weather-suggestion {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff5f7, #ffe3ec);
+  border: 1px solid #f3c6d3;
+  text-align: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.weather-suggestion h4 {
+  margin-bottom: 8px;
+  color: #a8325f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.weather-suggestion p {
+  font-size: 15px;
+  color: #5c2a3c;
+  font-weight: 500;
+}
+
+/* smooth appearance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
