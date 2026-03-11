@@ -66,7 +66,7 @@ function Dashboard() {
   return (
     <div className="dashboard-container">
 
-      <h1>📱 StyleVault Dashboard</h1>
+      <h1> StyleVault Dashboard</h1>
 
       <div className="dashboard-grid">
 

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/Signup.css";
 
 function Signup() {
+
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -68,10 +70,46 @@ function Signup() {
 
     if (Object.keys(validationErrors).length === 0) {
 
-      localStorage.setItem("registeredUser", JSON.stringify(formData));
+      const existingUser = JSON.parse(localStorage.getItem("signupUser"));
+
+      // Check duplicate username or email
+      if (
+        existingUser &&
+        (existingUser.username === formData.username ||
+         existingUser.email === formData.email)
+      ) {
+
+        alert("Username or Email already registered. Please login.");
+
+        // Clear form
+        setFormData({
+          name: "",
+          username: "",
+          email: "",
+          password: "",
+          confirmPassword: ""
+        });
+
+        setErrors({});
+
+        // Redirect to login page
+        navigate("/login");
+
+        return;
+      }
+
+      // Store signup user
+      localStorage.setItem("signupUser", JSON.stringify(formData));
+
+      // Automatically login user
+      localStorage.setItem("user", "loggedin");
 
       alert("Signup Successful 🤎");
 
+      // Redirect to home page
+      navigate("/");
+
+      // Clear form
       setFormData({
         name: "",
         username: "",
@@ -163,7 +201,6 @@ function Signup() {
 
         </form>
 
-        {/* Login Redirect */}
         <div className="login-redirect">
           <p>
             Already have an account?{" "}

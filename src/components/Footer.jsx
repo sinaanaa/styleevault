@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import "../styles/Footer.css";
 
+
 function Footer() {
 
   const form = useRef();
@@ -12,7 +13,7 @@ function Footer() {
 
     emailjs.sendForm(
       "service_ell74ma",
-      "template_5h5c1ha",
+      "template_1x0gj2n",
       form.current,
       "9UVaTTY0-2l7Smd53"
     )

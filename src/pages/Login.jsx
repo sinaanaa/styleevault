@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import "../styles/Login.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
+
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     username: "",
@@ -19,15 +21,6 @@ function Login() {
     });
   };
 
-  // Password validation function
-  const validatePassword = (password) => {
-    const regex =
-      /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
-    return regex.test(password);
-  };
-
-  
-
   // Form validation
   const validate = () => {
     let newErrors = {};
@@ -38,10 +31,6 @@ function Login() {
 
     if (!formData.password) {
       newErrors.password = "Password is required";
-    } 
-    else if (!validatePassword(formData.password)) {
-      newErrors.password =
-        "Password must be 8+ characters with letters, numbers & special character";
     }
 
     return newErrors;
@@ -56,12 +45,30 @@ function Login() {
 
     if (Object.keys(validationErrors).length === 0) {
 
-      // Store in localStorage
-      localStorage.setItem("user", JSON.stringify(formData));
+      const storedUser = JSON.parse(localStorage.getItem("signupUser"));
 
-      alert("Login Successful 🤎");
+      // If user never signed up
+      if (!storedUser) {
+        alert("Please sign up first");
+        return;
+      }
 
-      // Clear form
+      // Check username & password
+      if (
+        storedUser.username === formData.username &&
+        storedUser.password === formData.password
+      ) {
+
+        localStorage.setItem("user", "loggedin");
+
+        alert("Login Successful 🤎");
+
+        navigate("/"); // redirect to home
+
+      } else {
+        alert("Username or password incorrect");
+      }
+
       setFormData({
         username: "",
         password: ""
@@ -108,30 +115,25 @@ function Login() {
               onChange={handleChange}
             />
 
-            {/* Forgot Password */}
-              <div className="forgot-password">
-                <Link to="/forgot-password">Forgot Password?</Link>
-              </div>
-
-              <button type="submit" className="login-btn-main">
-                Login
-              </button>
-
-              {/* Sign Up */}
-              <div className="signup-link">
-                Don’t have an account?{" "}
-                <Link to="/signup" className="signup-text">
-                  Sign Up
-                </Link>
-              </div>
-
+            <div className="forgot-password">
+              <Link to="/forgot-password">Forgot Password?</Link>
+            </div>
 
             {errors.password && (
               <p className="error-text">{errors.password}</p>
             )}
           </div>
 
+          <button type="submit" className="login-btn-main">
+            Login
+          </button>
 
+          <div className="signup-link">
+            Don’t have an account?{" "}
+            <Link to="/signup" className="signup-text">
+              Sign Up
+            </Link>
+          </div>
 
         </form>
 

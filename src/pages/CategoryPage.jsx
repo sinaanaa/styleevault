@@ -1,6 +1,3 @@
-
-
-
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { dbPromise } from "../db";
